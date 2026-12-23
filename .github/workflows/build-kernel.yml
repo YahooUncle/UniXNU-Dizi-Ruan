@@ -121,3 +121,7 @@ jobs:
           tag_name: dizi-kernel-${{ github.run_number }}
           name: Dizi kernel build ${{ github.run_number }}
           draft: true
+      - name: Show failed logs
+        if: failure()
+        run: |
+          grep -n -C 2 "error:" ${{ env.UNIXNU_DIR }}/out/dizi/ipados-17.7.11-21H461/dizi/logs/*.log | tail -n 80
